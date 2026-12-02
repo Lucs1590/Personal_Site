@@ -4,6 +4,7 @@ import { TranslateNoOpLoader, TranslateLoader, TranslateModule, TranslateService
 
 
 import { MHomeComponent } from './m-home.component';
+import { provideMockUtilsService, registerFontAwesomeTestIcons } from '../testing/fontawesome-test-setup';
 
 describe('MHomeComponent', () => {
   let component: MHomeComponent;
@@ -21,12 +22,13 @@ describe('MHomeComponent', () => {
         }),
         MHomeComponent
       ],
-      providers: [TranslateService]
+      providers: [TranslateService, provideMockUtilsService()]
     })
       .compileComponents();
   }));
 
   beforeEach(() => {
+    registerFontAwesomeTestIcons();
     fixture = TestBed.createComponent(MHomeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

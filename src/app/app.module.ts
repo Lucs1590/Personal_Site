@@ -1,7 +1,7 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule, inject } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
@@ -106,7 +106,7 @@ const ngxLoaderUiConfig: NgxUiLoaderConfig = {
     PresentationsComponent,
     ContactComponent
   ],
-  providers: [CookieService, provideHttpClient(withInterceptorsFromDi()), ScrollService]
+  providers: [CookieService, provideHttpClient(withXhr(), withInterceptorsFromDi()), ScrollService]
 })
 export class AppModule {
   constructor() {

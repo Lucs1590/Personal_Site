@@ -1,4 +1,4 @@
-import { AfterViewChecked, Component, OnInit, inject } from '@angular/core';
+import { AfterViewChecked, Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { UtilsService } from 'src/app/services/utils.service';
 import { SeoService } from 'src/app/services/seo.service';
 import { NavbarComponent } from '../navbar/navbar.component';
@@ -8,6 +8,7 @@ import { TranslateDirective } from '@ngx-translate/core';
   selector: 'app-not-found',
   templateUrl: './not-found.component.html',
   styleUrls: ['./not-found.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NavbarComponent, TranslateDirective]
 })
 export class NotFoundComponent implements OnInit, AfterViewChecked {

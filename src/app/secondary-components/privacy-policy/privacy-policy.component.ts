@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { SeoService } from 'src/app/services/seo.service';
 import { NavbarComponent } from '../navbar/navbar.component';
 import { TranslateDirective } from '@ngx-translate/core';
@@ -7,6 +7,7 @@ import { TranslateDirective } from '@ngx-translate/core';
   selector: 'app-privacy-policy',
   templateUrl: './privacy-policy.component.html',
   styleUrls: ['./privacy-policy.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NavbarComponent, TranslateDirective]
 })
 export class PrivacyPolicyComponent implements OnInit {

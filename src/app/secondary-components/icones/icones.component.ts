@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ElementRef, Renderer2, inject } from '@angular/core';
+import { Component, AfterViewInit, ElementRef, Renderer2, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Icon } from 'src/app/models/icon.model';
 import { iconList } from 'src/assets/static_data/iconList';
 import { UtilsService } from 'src/app/services/utils.service';
@@ -9,6 +9,7 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
   selector: 'app-icones',
   templateUrl: './icones.component.html',
   styleUrls: ['./icones.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [DisableWhenOfflineDirective, FaIconComponent]
 })
 export class IconesComponent implements AfterViewInit {

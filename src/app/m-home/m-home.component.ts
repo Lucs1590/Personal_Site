@@ -1,4 +1,4 @@
-import { Component, AfterContentInit, AfterViewInit, ElementRef, Renderer2, OnDestroy, inject } from '@angular/core';
+import { Component, AfterContentInit, AfterViewInit, ElementRef, Renderer2, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 import { UtilsService } from '../services/utils.service';
@@ -10,6 +10,7 @@ import { RecommendationsComponent } from '../secondary-components/recommendation
   selector: 'app-m-home',
   templateUrl: './m-home.component.html',
   styleUrls: ['./m-home.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NavbarComponent, IconesComponent, RecommendationsComponent]
 })
 export class MHomeComponent implements AfterContentInit, AfterViewInit, OnDestroy {

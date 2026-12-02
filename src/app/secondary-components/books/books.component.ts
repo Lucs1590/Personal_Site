@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { firstValueFrom, Subject } from 'rxjs';
 import { ApiService } from 'src/app/services/api.service';
 import { Book } from 'src/app/models/book.model';
@@ -13,6 +13,7 @@ import { DatePipe } from '@angular/common';
     selector: 'app-books',
     templateUrl: './books.component.html',
     styleUrls: ['./books.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NavbarComponent, TranslateDirective, FormsModule, DatePipe, TranslatePipe]
 })
 export class BooksComponent implements OnInit, OnDestroy {

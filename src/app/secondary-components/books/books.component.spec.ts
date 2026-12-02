@@ -7,6 +7,8 @@ import { SeoService } from 'src/app/services/seo.service';
 import { of } from 'rxjs';
 import { TranslateModule, TranslateService, TranslateNoOpLoader, TranslateLoader } from '@ngx-translate/core';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { provideMockUtilsService, registerFontAwesomeTestIcons } from '../../testing/fontawesome-test-setup';
 
 describe('BooksComponent', () => {
     let component: BooksComponent;
@@ -31,10 +33,12 @@ describe('BooksComponent', () => {
                         useClass: TranslateNoOpLoader
                     }
                 }),
+                RouterModule.forRoot([]),
                 BooksComponent
             ],
             providers: [
                 { provide: ApiService, useValue: mockApiService },
+                provideMockUtilsService(),
                 { provide: NgxUiLoaderService, useValue: mockNgxLoader },
                 { provide: SeoService, useValue: mockSeoService },
                 TranslateService
@@ -42,6 +46,7 @@ describe('BooksComponent', () => {
             schemas: [NO_ERRORS_SCHEMA]
         }).compileComponents();
 
+        registerFontAwesomeTestIcons();
         fixture = TestBed.createComponent(BooksComponent);
         component = fixture.componentInstance;
         // Don't call detectChanges here to avoid triggering ngOnInit

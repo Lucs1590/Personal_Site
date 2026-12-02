@@ -1,42 +1,21 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { ActivatedRoute } from '@angular/router';
-import { of } from 'rxjs';
+import { ActivatedRoute, Params } from '@angular/router';
+import { BehaviorSubject, of } from 'rxjs';
+import { TranslateModule } from '@ngx-translate/core';
 import { ApiService } from 'src/app/services/api.service';
-import { HttpClient, HttpHandler, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 import { PublicationsComponent } from './publications.component';
-
-describe('PublicationsComponent', () => {
-  let component: PublicationsComponent;
-  let fixture: ComponentFixture<PublicationsComponent>;
-
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      imports: [PublicationsComponent],
-      providers: [HttpClient, HttpHandler]
-    })
-      .compileComponents();
-  }));
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(PublicationsComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+import { provideMockUtilsService, registerFontAwesomeTestIcons } from '../../testing/fontawesome-test-setup';
 
 describe('PublicationsComponent', () => {
   let component: PublicationsComponent;
   let fixture: ComponentFixture<PublicationsComponent>;
   let mockApiService: Partial<ApiService>;
-  let mockActivatedRoute;
+  let mockActivatedRoute: { queryParams: BehaviorSubject<Params> };
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     mockApiService = {
       getAllPublications: jasmine.createSpy().and.returnValue(of([
         { title: 'Test Blog Publication', categories: ['test'], publicationDate: new Date() }
@@ -47,25 +26,27 @@ describe('PublicationsComponent', () => {
     };
 
     mockActivatedRoute = {
-      queryParams: of({})
+      queryParams: new BehaviorSubject<Params>({})
     };
 
-    TestBed.configureTestingModule({
-      imports: [PublicationsComponent],
+    await TestBed.configureTestingModule({
+      imports: [TranslateModule.forRoot(), PublicationsComponent],
       providers: [
         { provide: ApiService, useValue: mockApiService },
         { provide: ActivatedRoute, useValue: mockActivatedRoute },
-        provideHttpClient(withInterceptorsFromDi()),
+        provideMockUtilsService(),
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
         provideHttpClientTesting()
       ]
-    })
-      .compileComponents();
-  }));
+    }).compileComponents();
+  });
 
-  beforeEach(() => {
+  beforeEach(async () => {
+    registerFontAwesomeTestIcons();
     fixture = TestBed.createComponent(PublicationsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+    await fixture.whenStable();
   });
 
   it('should create', () => {
@@ -73,8 +54,7 @@ describe('PublicationsComponent', () => {
   });
 
   it('should filter publications by query string when present', () => {
-    mockActivatedRoute.queryParams = of({ search: 'test' });
-    component.ngOnInit();
+    mockActivatedRoute.queryParams.next({ search: 'test' });
     fixture.detectChanges();
 
     expect(component.blogPublications.length).toBe(1);
@@ -84,8 +64,7 @@ describe('PublicationsComponent', () => {
   });
 
   it('should not filter publications when query string is absent', () => {
-    mockActivatedRoute.queryParams = of({});
-    component.ngOnInit();
+    mockActivatedRoute.queryParams.next({});
     fixture.detectChanges();
 
     expect(component.blogPublications.length).toBe(1);
@@ -93,8 +72,7 @@ describe('PublicationsComponent', () => {
   });
 
   it('should display "no publications found" message when no publications match the search criteria', () => {
-    mockActivatedRoute.queryParams = of({ search: 'nonexistent' });
-    component.ngOnInit();
+    mockActivatedRoute.queryParams.next({ search: 'nonexistent' });
     fixture.detectChanges();
 
     expect(component.blogPublications.length).toBe(0);

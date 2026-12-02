@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ElementRef, Renderer2, OnDestroy, inject } from '@angular/core';
+import { Component, AfterViewInit, ElementRef, Renderer2, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateService, TranslateDirective, TranslatePipe } from '@ngx-translate/core';
 import { NavbarComponent } from '../secondary-components/navbar/navbar.component';
 import { IconesComponent } from '../secondary-components/icones/icones.component';
@@ -7,6 +7,7 @@ import { IconesComponent } from '../secondary-components/icones/icones.component
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NavbarComponent, TranslateDirective, IconesComponent, TranslatePipe]
 })
 export class HomeComponent implements AfterViewInit, OnDestroy {

@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, ElementRef, Renderer2, OnDestroy, ChangeDetectorRef, inject } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ElementRef, Renderer2, OnDestroy, ChangeDetectorRef, inject, ChangeDetectionStrategy } from '@angular/core';
 import { firstValueFrom, Subject, takeUntil } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { Publication } from 'src/app/models/publication.model';
@@ -16,6 +16,7 @@ import { NgClass, TitleCasePipe, DatePipe } from '@angular/common';
   selector: 'app-publications',
   templateUrl: './publications.component.html',
   styleUrls: ['./publications.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NavbarComponent, TranslateDirective, FaIconComponent, DisableWhenOfflineDirective, FormsModule, NgClass, TitleCasePipe, DatePipe]
 })
 export class PublicationsComponent implements OnInit, AfterViewInit, OnDestroy {

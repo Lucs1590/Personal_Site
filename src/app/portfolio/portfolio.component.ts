@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { Router, RouterLink } from '@angular/router';
 import { Repository } from '../models/repository.model';
@@ -12,6 +12,7 @@ import { FormsModule } from '@angular/forms';
   selector: 'app-portfolio',
   templateUrl: './portfolio.component.html',
   styleUrls: ['./portfolio.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NavbarComponent, NgClass, FormsModule, RouterLink]
 })
 export class PortfolioComponent implements OnInit {
@@ -137,14 +138,18 @@ export class PortfolioComponent implements OnInit {
     void this.router.navigate(['/portfolio', id]);
   }
 
-  showProjectInfo(id: string): void {
+  showProjectInfo(id: string | undefined): void {
+    if (id === undefined) return;
+
     const repo = this.repos.find(r => r.name === id);
     if (repo) {
       repo.showInfo = true;
     }
   }
 
-  hideProjectInfo(id: string): void {
+  hideProjectInfo(id: string | undefined): void {
+    if (id === undefined) return;
+
     const repo = this.repos.find(r => r.name === id);
     if (repo) {
       repo.showInfo = false;

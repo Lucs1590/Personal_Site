@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { RouterModule } from '@angular/router';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
@@ -7,6 +8,7 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { PresentationsComponent } from './presentations.component';
 import { SeoService } from 'src/app/services/seo.service';
+import { provideMockUtilsService, registerFontAwesomeTestIcons } from '../../testing/fontawesome-test-setup';
 
 registerLocaleData(localePt);
 
@@ -17,14 +19,15 @@ describe('PresentationsComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), BrowserModule, PresentationsComponent],
-      providers: [{ provide: SeoService, useValue: seoServiceSpy }],
+      imports: [TranslateModule.forRoot(), BrowserModule, RouterModule.forRoot([]), PresentationsComponent],
+      providers: [{ provide: SeoService, useValue: seoServiceSpy }, provideMockUtilsService()],
       schemas: [NO_ERRORS_SCHEMA]
     })
       .compileComponents();
   }));
 
   beforeEach(() => {
+    registerFontAwesomeTestIcons();
     fixture = TestBed.createComponent(PresentationsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

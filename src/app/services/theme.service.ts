@@ -1,5 +1,5 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { Inject, Injectable, PLATFORM_ID, inject } from '@angular/core';
+import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 
 export type ThemeName = 'dark' | 'light';
 
@@ -10,10 +10,9 @@ export class ThemeService {
   private readonly storageKey = 'preferred-theme';
   private readonly defaultTheme: ThemeName = 'dark';
   private readonly document = inject(DOCUMENT);
+  private readonly platformId = inject(PLATFORM_ID);
 
   currentTheme: ThemeName = this.defaultTheme;
-
-  constructor(@Inject(PLATFORM_ID) private readonly platformId: object) { }
 
   initializeTheme(): void {
     if (!isPlatformBrowser(this.platformId)) {
