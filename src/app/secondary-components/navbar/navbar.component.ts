@@ -209,7 +209,9 @@ export class NavbarComponent implements OnInit, AfterViewInit, OnDestroy {
       : this.allItems.filter(item => item.desktop);
   }
 
-  isActive(route: string[]): boolean {
+  isActive(route: string[] | undefined): boolean {
+    if (!route) return false;
+
     return this.router.isActive(
       this.router.createUrlTree(route),
       {

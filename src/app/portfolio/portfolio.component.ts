@@ -138,14 +138,18 @@ export class PortfolioComponent implements OnInit {
     void this.router.navigate(['/portfolio', id]);
   }
 
-  showProjectInfo(id: string): void {
+  showProjectInfo(id: string | undefined): void {
+    if (id === undefined) return;
+
     const repo = this.repos.find(r => r.name === id);
     if (repo) {
       repo.showInfo = true;
     }
   }
 
-  hideProjectInfo(id: string): void {
+  hideProjectInfo(id: string | undefined): void {
+    if (id === undefined) return;
+
     const repo = this.repos.find(r => r.name === id);
     if (repo) {
       repo.showInfo = false;
