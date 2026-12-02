@@ -22,7 +22,7 @@ describe('ProjectService', () => {
   it('should return a project by id', () => {
     const project = service.getProjectById('1');
     expect(project).toBeTruthy();
-    expect(project.id).toBe('1');
+    expect(project?.id).toBe('1');
   });
 
   it('should add a new project', () => {
@@ -37,7 +37,7 @@ describe('ProjectService', () => {
     service.addProject(newProject);
     const project = service.getProjectById('14');
     expect(project).toBeTruthy();
-    expect(project.id).toBe('14');
+    expect(project?.id).toBe('14');
   });
 
   it('should update an existing project', () => {
@@ -52,7 +52,7 @@ describe('ProjectService', () => {
     service.updateProject(updatedProject);
     const project = service.getProjectById('1');
     expect(project).toBeTruthy();
-    expect(project.name).toBe('Updated Project');
+    expect(project?.name).toBe('Updated Project');
   });
 
   it('should delete a project by id', () => {

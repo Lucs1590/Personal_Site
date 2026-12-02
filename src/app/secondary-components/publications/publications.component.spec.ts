@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { ActivatedRoute } from '@angular/router';
-import { of } from 'rxjs';
+import { ActivatedRoute, Params } from '@angular/router';
+import { Observable, of } from 'rxjs';
 import { ApiService } from 'src/app/services/api.service';
 import { HttpClient, HttpHandler, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
@@ -34,7 +34,7 @@ describe('PublicationsComponent', () => {
   let component: PublicationsComponent;
   let fixture: ComponentFixture<PublicationsComponent>;
   let mockApiService: Partial<ApiService>;
-  let mockActivatedRoute;
+  let mockActivatedRoute: { queryParams: Observable<Params> };
 
   beforeEach(waitForAsync(() => {
     mockApiService = {
