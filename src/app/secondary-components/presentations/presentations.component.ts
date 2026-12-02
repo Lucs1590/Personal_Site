@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, Input, OnInit, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { FallbackLangChangeEvent, LangChangeEvent, TranslateService, TranslationChangeEvent, TranslateDirective, TranslatePipe } from '@ngx-translate/core';
 import { Subject, take, takeUntil } from 'rxjs';
@@ -12,6 +12,7 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
   selector: 'app-presentations',
   templateUrl: './presentations.component.html',
   styleUrls: ['./presentations.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NavbarComponent, TranslateDirective, NgTemplateOutlet, FaIconComponent, DatePipe, TranslatePipe]
 })
 export class PresentationsComponent implements OnInit, OnDestroy {
