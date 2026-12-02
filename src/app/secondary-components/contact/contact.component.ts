@@ -78,7 +78,7 @@ export class ContactComponent implements OnInit, OnDestroy {
       `?subject=${encodeURIComponent(subject)}` +
       `&body=${encodeURIComponent(body)}`;
 
-    window.location.href = mailtoUrl;
+    this.navigateToMailto(mailtoUrl);
 
     this.submitted = true;
     this.form.reset();
@@ -89,6 +89,10 @@ export class ContactComponent implements OnInit, OnDestroy {
     this.submitted = false;
     this.form.reset();
     this.cdr.markForCheck();
+  }
+
+  private navigateToMailto(url: string): void {
+    window.location.href = url;
   }
 
   hasError(field: string, error: string): boolean {

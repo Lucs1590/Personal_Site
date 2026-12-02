@@ -1,13 +1,17 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "baseUrl": "./",
     "outDir": "./dist/out-tsc",
     "esModuleInterop": true,
     "sourceMap": true,
     "declaration": false,
     "module": "es2020",
     "moduleResolution": "bundler",
+    "paths": {
+      "src/*": [
+        "./src/*"
+      ]
+    },
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
@@ -25,6 +29,7 @@
     "forceConsistentCasingInFileNames": true
   },
   "exclude": [
-    "e2e"
+    "e2e",
+    "dist"
   ]
 }

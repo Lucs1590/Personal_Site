@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
 import { TranslateNoOpLoader, TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
+import { registerFontAwesomeTestIcons } from '../../testing/fontawesome-test-setup';
 
 import { NotFoundComponent } from './not-found.component';
 
@@ -26,6 +27,7 @@ describe('NotFoundComponent', () => {
   });
 
   beforeEach(() => {
+    registerFontAwesomeTestIcons();
     fixture = TestBed.createComponent(NotFoundComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

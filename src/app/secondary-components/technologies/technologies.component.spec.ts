@@ -14,6 +14,10 @@ describe('TechnologiesComponent', () => {
   }));
 
   beforeEach(() => {
+    Object.defineProperty(globalThis, 'particlesJS', {
+      configurable: true,
+      value: { load: jasmine.createSpy('load') }
+    });
     fixture = TestBed.createComponent(TechnologiesComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

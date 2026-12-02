@@ -4,6 +4,11 @@ import { of } from 'rxjs';
 import { ProjectDetailComponent } from './project-detail.component';
 import { ProjectService } from '../../services/project.service';
 import { Project } from '../../models/project.model';
+import { TranslateModule } from '@ngx-translate/core';
+import {
+  provideMockUtilsService,
+  registerFontAwesomeTestIcons
+} from '../../testing/fontawesome-test-setup';
 
 describe('ProjectDetailComponent', () => {
   let component: ProjectDetailComponent;
@@ -12,7 +17,7 @@ describe('ProjectDetailComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProjectDetailComponent],
+      imports: [TranslateModule.forRoot(), ProjectDetailComponent],
       providers: [
         {
           provide: ActivatedRoute,
@@ -20,9 +25,11 @@ describe('ProjectDetailComponent', () => {
             params: of({ id: '1' })
           }
         },
-        ProjectService
+        ProjectService,
+        provideMockUtilsService()
       ]
     }).compileComponents();
+    registerFontAwesomeTestIcons();
   });
 
   beforeEach(() => {

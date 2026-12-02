@@ -1,4 +1,4 @@
-import { AfterViewChecked, Component, OnInit, inject } from '@angular/core';
+import { AfterViewChecked, Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { UtilsService } from 'src/app/services/utils.service';
 import { SeoService } from 'src/app/services/seo.service';
 import { NavbarComponent } from '../navbar/navbar.component';
@@ -8,6 +8,7 @@ import { TranslateDirective } from '@ngx-translate/core';
   selector: 'app-not-found',
   templateUrl: './not-found.component.html',
   styleUrls: ['./not-found.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NavbarComponent, TranslateDirective]
 })
 export class NotFoundComponent implements OnInit, AfterViewChecked {
@@ -29,9 +30,9 @@ export class NotFoundComponent implements OnInit, AfterViewChecked {
 
   ngAfterViewChecked(): void {
     const windowSize = this.defineWindowSize();
-    const spans = document.querySelectorAll('.glitch-text span');
+    const spans = document.querySelectorAll<HTMLElement>('.glitch-text span');
 
-    spans.forEach((span: HTMLElement) => {
+    spans.forEach((span) => {
       let middle = windowSize / 2 - span.offsetWidth / 2;
       middle = middle / 16;
       span.style.marginLeft = `${middle}rem`;

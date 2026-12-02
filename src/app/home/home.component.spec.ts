@@ -1,7 +1,9 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { RouterModule } from '@angular/router';
 import { TranslateNoOpLoader, TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
 
 import { HomeComponent } from './home.component';
+import { provideMockUtilsService, registerFontAwesomeTestIcons } from '../testing/fontawesome-test-setup';
 
 describe('HomeComponent', () => {
   let component: HomeComponent;
@@ -16,14 +18,16 @@ describe('HomeComponent', () => {
             useClass: TranslateNoOpLoader
           }
         }),
+        RouterModule.forRoot([]),
         HomeComponent
       ],
-      providers: [TranslateService]
+      providers: [TranslateService, provideMockUtilsService()]
     })
       .compileComponents();
   }));
 
   beforeEach(() => {
+    registerFontAwesomeTestIcons();
     fixture = TestBed.createComponent(HomeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { SeoService } from '../services/seo.service';
 import { MHomeComponent } from '../m-home/m-home.component';
 import { HomeComponent } from '../home/home.component';
@@ -9,12 +9,13 @@ import { PresentationsComponent } from '../secondary-components/presentations/pr
   selector: 'app-separador',
   templateUrl: './separador.component.html',
   styleUrls: ['./separador.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [MHomeComponent, HomeComponent, RecommendationsComponent, PresentationsComponent]
 })
 export class SeparadorComponent implements OnInit {
   private seoService = inject(SeoService);
 
-  mobile: boolean;
+  mobile: boolean = false;
 
   ngOnInit() {
     this.mobile = window.innerWidth <= 991 ? true : false;

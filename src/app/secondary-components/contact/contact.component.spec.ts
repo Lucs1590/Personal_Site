@@ -1,10 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 import { ContactComponent } from './contact.component';
 import { SeoService } from 'src/app/services/seo.service';
+import { provideMockUtilsService, registerFontAwesomeTestIcons } from '../../testing/fontawesome-test-setup';
 
 describe('ContactComponent', () => {
   let component: ContactComponent;
@@ -17,14 +19,17 @@ describe('ContactComponent', () => {
       imports: [
         ReactiveFormsModule,
         FontAwesomeModule,
+        RouterModule.forRoot([]),
         TranslateModule.forRoot(),
         ContactComponent
       ],
       providers: [
-        { provide: SeoService, useValue: seoServiceSpy }
+        { provide: SeoService, useValue: seoServiceSpy },
+        provideMockUtilsService()
       ]
     }).compileComponents();
 
+    registerFontAwesomeTestIcons();
     fixture = TestBed.createComponent(ContactComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
@@ -67,11 +72,11 @@ describe('ContactComponent', () => {
       message: 'This is a test message that is long enough.'
     });
 
-    // Suppress the mailto navigation in the test environment
-    spyOnProperty(window.location, 'href', 'set');
+    const navigationSpy = spyOn(component as any, 'navigateToMailto');
 
     component.onSubmit();
 
+    expect(navigationSpy).toHaveBeenCalledWith(jasmine.stringMatching(/^mailto:/));
     expect(component.submitted).toBeTrue();
     expect(component.form.pristine).toBeTrue();
   });

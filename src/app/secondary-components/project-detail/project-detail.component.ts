@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ProjectService } from '../../services/project.service';
 import { Project } from '../../models/project.model';
@@ -9,6 +9,7 @@ import { NavbarComponent } from '../navbar/navbar.component';
   selector: 'app-project-detail',
   templateUrl: './project-detail.component.html',
   styleUrls: ['./project-detail.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NavbarComponent]
 })
 export class ProjectDetailComponent implements OnInit {
@@ -16,7 +17,7 @@ export class ProjectDetailComponent implements OnInit {
   private projectService = inject(ProjectService);
   private seoService = inject(SeoService);
 
-  project: Project;
+  project: Project | undefined;
 
   ngOnInit(): void {
     this.route.params.subscribe(params => {

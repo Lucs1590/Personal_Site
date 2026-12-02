@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { Router, RouterLink } from '@angular/router';
 import { Repository } from '../models/repository.model';
@@ -12,6 +12,7 @@ import { FormsModule } from '@angular/forms';
   selector: 'app-portfolio',
   templateUrl: './portfolio.component.html',
   styleUrls: ['./portfolio.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NavbarComponent, NgClass, FormsModule, RouterLink]
 })
 export class PortfolioComponent implements OnInit {
@@ -43,7 +44,7 @@ export class PortfolioComponent implements OnInit {
     try {
       const repositories = await firstValueFrom(this.apiService.getAllRepositories('Lucs1590'));
       this.repos = repositories
-        .sort((a, b) => b.updateDate.getTime() - a.updateDate.getTime())
+        .sort((a, b) => (b.updateDate?.getTime() ?? 0) - (a.updateDate?.getTime() ?? 0))
         .filter(repo => !repo.private);
       this.filteredRepos = [...this.repos];
       this.tags = this.extractTags(this.repos);
@@ -90,7 +91,7 @@ export class PortfolioComponent implements OnInit {
     let filtered = [...this.repos];
 
     if (this.selectedTags.length > 0) {
-      filtered = filtered.filter(repo => this.selectedTags.every(tag => repo.topics.includes(tag)));
+      filtered = filtered.filter(repo => this.selectedTags.every(tag => repo?.topics?.includes(tag)));
     }
 
     if (this.searchQuery.trim()) {
@@ -118,9 +119,9 @@ export class PortfolioComponent implements OnInit {
   sortProjects(repos: Repository[], sortOption: string): Repository[] {
     switch (sortOption) {
       case 'date':
-        return repos.sort((a, b) => b.updateDate.getTime() - a.updateDate.getTime());
+        return repos.sort((a, b) => (b.updateDate?.getTime() ?? 0) - (a.updateDate?.getTime() ?? 0));
       case 'name':
-        return repos.sort((a, b) => a.name.localeCompare(b.name));
+        return repos.sort((a, b) => (a.name?.localeCompare(b.name ?? '') ?? 0));
       default:
         return repos;
     }
@@ -137,14 +138,18 @@ export class PortfolioComponent implements OnInit {
     void this.router.navigate(['/portfolio', id]);
   }
 
-  showProjectInfo(id: string): void {
+  showProjectInfo(id: string | undefined): void {
+    if (id === undefined) return;
+
     const repo = this.repos.find(r => r.name === id);
     if (repo) {
       repo.showInfo = true;
     }
   }
 
-  hideProjectInfo(id: string): void {
+  hideProjectInfo(id: string | undefined): void {
+    if (id === undefined) return;
+
     const repo = this.repos.find(r => r.name === id);
     if (repo) {
       repo.showInfo = false;
@@ -152,7 +157,7 @@ export class PortfolioComponent implements OnInit {
   }
 
   trackByRepoName(repo: Repository): string {
-    return repo.name;
+    return repo.name ?? '';
   }
 
   trackByTag(tag: string): string {

@@ -29,7 +29,6 @@ describe('SeoService', () => {
     service = TestBed.inject(SeoService);
     metaSpy = TestBed.inject(Meta) as jasmine.SpyObj<Meta>;
     titleSpy = TestBed.inject(Title) as jasmine.SpyObj<Title>;
-    routerSpy = TestBed.inject(Router) as jasmine.SpyObj<Router>;
   });
 
   it('should be created', () => {

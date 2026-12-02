@@ -1,6 +1,6 @@
-import { Component, Input, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, Input, OnInit, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { FallbackLangChangeEvent, LangChangeEvent, TranslateService, TranslationChangeEvent, TranslateDirective, TranslatePipe } from '@ngx-translate/core';
+import { FallbackLangChangeEvent, LangChangeEvent, TranslateService, TranslateDirective, TranslatePipe } from '@ngx-translate/core';
 import { Subject, take, takeUntil } from 'rxjs';
 import { PresentationEvent, presentationEvents } from 'src/assets/static_data/presentations';
 import { SeoService } from 'src/app/services/seo.service';
@@ -12,6 +12,7 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
   selector: 'app-presentations',
   templateUrl: './presentations.component.html',
   styleUrls: ['./presentations.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NavbarComponent, TranslateDirective, NgTemplateOutlet, FaIconComponent, DatePipe, TranslatePipe]
 })
 export class PresentationsComponent implements OnInit, OnDestroy {
@@ -48,7 +49,7 @@ export class PresentationsComponent implements OnInit, OnDestroy {
 
     this.translate.onTranslationChange
       .pipe(takeUntil(this.destroy$))
-      .subscribe((_: TranslationChangeEvent) => {
+      .subscribe(() => {
         this.buildEventNameCache();
         if (!this.isEmbedded) {
           this.updateSeoMetadata();
@@ -78,7 +79,7 @@ export class PresentationsComponent implements OnInit, OnDestroy {
   }
 
   private localeFromLang(lang: string): string {
-    return lang === 'pt' ? 'pt' : 'en-US';
+    return lang === 'pt' ? 'pt-BR' : 'en-US';
   }
 
   private buildEventNameCache(): void {

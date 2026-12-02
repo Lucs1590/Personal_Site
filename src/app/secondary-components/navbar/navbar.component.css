@@ -4,7 +4,7 @@
 a,
 button {
   font-family: var(--font-primary);
-  color: var(--color-white);
+  color: var(--color-page-text);
 }
 
 /* ============================
@@ -20,12 +20,11 @@ button {
 
 /* Glass / blur effect once the user has scrolled */
 .navbar-wrapper.nav-sticky {
-  /* Opaque fallback for browsers without backdrop-filter support */
-  background: rgba(30, 30, 30, 0.88);
+  background: var(--color-surface-strong);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-elevated);
+  border-bottom: 1px solid var(--color-border-soft);
 }
 
 /* Hide navbar when scrolling down */
@@ -47,6 +46,20 @@ button {
    ============================ */
 .lang-btn {
   flex-shrink: 0;
+  height: 2rem;
+}
+
+.theme-btn {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-btn fa-icon {
+  font-size: 0.95rem;
 }
 
 /* ============================
@@ -68,7 +81,7 @@ button {
   display: inline-block;
   padding: 0.4rem;
   font-size: 0.95rem;
-  text-decoration: underline 0.2rem rgba(0, 0, 0, 0);
+  text-decoration: underline 0.2rem transparent;
   transition: text-decoration-color 600ms, color 300ms;
   border-radius: 4px;
 }
@@ -114,7 +127,7 @@ button {
 }
 
 .hamburger-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--color-hover-bg);
 }
 
 .hamburger-btn:focus-visible {
@@ -126,7 +139,7 @@ button {
   display: block;
   width: 22px;
   height: 2px;
-  background-color: var(--color-white);
+  background-color: var(--color-page-text);
   border-radius: 2px;
   transition: transform 0.3s ease, opacity 0.3s ease;
   transform-origin: center;
@@ -166,7 +179,7 @@ button {
 }
 
 .mobile-menu li {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--color-border-soft);
 }
 
 .mobile-nav-link {
@@ -181,12 +194,16 @@ button {
    Responsive – mobile breakpoint
    ============================ */
 @media (max-width: 991px) {
+  .theme-btn {
+    margin-left: auto;
+  }
+
   .nav-list {
     display: none;
   }
 
   .hamburger-btn {
     display: flex;
+    margin-left: 0;
   }
 }
-
