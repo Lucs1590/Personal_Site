@@ -31,13 +31,13 @@ describe('UtilsService', () => {
     it('should add utm_source parameter to URLs without existing parameters', () => {
       const url = 'https://example.com';
       const result = service.addUtmParameters(url);
-      expect(result).toBe('https://example.com?utm_source=https://lucasbrito.com.br');
+      expect(result).toBe('https://example.com?utm_source=lucasbrito-website&utm_medium=link');
     });
 
     it('should add utm_source parameter to URLs with existing parameters', () => {
       const url = 'https://example.com?param=value';
       const result = service.addUtmParameters(url);
-      expect(result).toBe('https://example.com?param=value&utm_source=https://lucasbrito.com.br');
+      expect(result).toBe('https://example.com?param=value&utm_source=lucasbrito-website&utm_medium=link');
     });
 
     it('should not modify mailto links', () => {

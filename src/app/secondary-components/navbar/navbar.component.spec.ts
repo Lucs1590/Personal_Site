@@ -3,6 +3,7 @@ import { By } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { TranslateNoOpLoader, TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { Renderer2 } from '@angular/core';
+import { registerFontAwesomeTestIcons } from '../../testing/fontawesome-test-setup';
 
 import { NavbarComponent } from './navbar.component';
 import { UtilsService } from 'src/app/services/utils.service';
@@ -51,6 +52,7 @@ describe('NavbarComponent', () => {
   });
 
   beforeEach(() => {
+    registerFontAwesomeTestIcons();
     fixture = TestBed.createComponent(NavbarComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

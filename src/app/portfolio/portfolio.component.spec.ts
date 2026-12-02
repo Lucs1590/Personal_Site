@@ -1,11 +1,14 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { HttpClient, HttpHandler } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { of } from 'rxjs';
+import { TranslateModule } from '@ngx-translate/core';
 
 import { PortfolioComponent } from './portfolio.component';
 import { ApiService } from '../services/api.service';
+import { SeoService } from '../services/seo.service';
 import { Repository } from '../models/repository.model';
 import { RouterModule } from '@angular/router';
+import { provideMockUtilsService, registerFontAwesomeTestIcons } from '../testing/fontawesome-test-setup';
 
 describe('PortfolioComponent', () => {
   let component: PortfolioComponent;
@@ -14,8 +17,12 @@ describe('PortfolioComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      providers: [HttpClient, HttpHandler, ApiService],
-      imports: [RouterModule.forRoot([]), PortfolioComponent]
+      providers: [
+        { provide: ApiService, useValue: { getAllRepositories: () => of([]) } },
+        { provide: SeoService, useValue: jasmine.createSpyObj('SeoService', ['updateMetadata']) },
+        provideMockUtilsService()
+      ],
+      imports: [RouterModule.forRoot([]), TranslateModule.forRoot(), PortfolioComponent]
     })
       .compileComponents();
   }));
@@ -24,6 +31,7 @@ describe('PortfolioComponent', () => {
     fixture = TestBed.createComponent(PortfolioComponent);
     component = fixture.componentInstance;
     router = TestBed.inject(Router);
+    registerFontAwesomeTestIcons();
     fixture.detectChanges();
   });
 

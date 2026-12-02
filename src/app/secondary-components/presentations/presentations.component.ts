@@ -79,7 +79,7 @@ export class PresentationsComponent implements OnInit, OnDestroy {
   }
 
   private localeFromLang(lang: string): string {
-    return lang === 'pt' ? 'pt' : 'en-US';
+    return lang === 'pt' ? 'pt-BR' : 'en-US';
   }
 
   private buildEventNameCache(): void {
