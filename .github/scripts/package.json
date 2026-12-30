@@ -1,0 +1,13 @@
+{
+  "name": "personal-site-books",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test books.test.js"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "cheerio": "1.2.0",
+    "csv-parse": "6.1.0"
+  },
+  "private": true
+}
